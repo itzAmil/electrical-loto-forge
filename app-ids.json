@@ -1,0 +1,5 @@
+{
+  "_comment": "Forge app IDs for the two builds of the same source. Run 'npm run app:status' to see which one manifest.yml currently uses. The committed manifest.yml must always use 'primary'.",
+  "primary": "ari:cloud:ecosystem::app/a12ea40a-9d12-4df6-89b1-5d1cd5645722",
+  "marketplace": "ari:cloud:ecosystem::app/d93fa47a-31e2-4c15-a578-38357ae28cea"
+}

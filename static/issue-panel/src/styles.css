@@ -1,0 +1,205 @@
+/* Maintenance Ticket Panel (jira:issuePanel). Narrow, single column, no horizontal scroll. */
+
+body {
+  overflow-x: hidden;
+}
+
+.panel {
+  display: grid;
+  gap: 12px;
+  padding: 4px 2px 12px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.panel-header__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.panel-header h2 {
+  font-size: 16px;
+}
+
+.gate {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ---------- Binding ---------- */
+
+.binding {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: end;
+}
+
+/* ---------- Electrical chain ---------- */
+
+.chain {
+  display: grid;
+  gap: 6px;
+}
+
+.chain__group {
+  display: grid;
+  gap: 4px;
+}
+
+.chain__items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chain__arrow {
+  color: var(--c-text-subtlest);
+  font-size: 12px;
+  padding-left: 4px;
+}
+
+.asset-chip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  background: var(--c-surface-sunken);
+  max-width: 100%;
+}
+
+.asset-chip__id {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.asset-chip__name {
+  font-size: 12px;
+  color: var(--c-text-subtle);
+}
+
+.asset-chip--target {
+  border-color: var(--c-brand);
+  background: var(--c-info-bg);
+}
+
+/* ---------- Checklist ---------- */
+
+.checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.checklist li {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: start;
+}
+
+.check-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.check-icon--pass { background: var(--c-success); color: #fff; }
+.check-icon--pending { background: var(--c-neutral-bg); color: var(--c-text-subtle); border: 1px dashed var(--c-border-bold); }
+.check-icon--blocked { background: var(--c-critical); color: #fff; }
+
+.checklist__label {
+  font-weight: 600;
+}
+
+.checklist__detail {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--c-text-subtle);
+}
+
+/* ---------- Actions ---------- */
+
+.actions {
+  display: grid;
+  gap: 12px;
+}
+
+.action-block {
+  display: grid;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--c-border);
+}
+
+.action-block:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.padlock-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: end;
+}
+
+.ldl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+}
+
+.signoff-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 8px;
+}
+
+.signoff {
+  display: grid;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+}
+
+.recorded {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--c-success-text);
+}
+
+.gate-note {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--c-text-subtle);
+}

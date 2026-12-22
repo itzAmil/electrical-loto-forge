@@ -1,0 +1,174 @@
+modules:
+  jira:projectPage:
+    - key: loto-dashboard
+      title: Electrical LOTO Control
+      resource: dashboard
+      resolver:
+        function: resolver
+  jira:issuePanel:
+    - key: loto-issue-panel
+      title: Electrical LOTO Safety
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+      resource: issue-panel
+      resolver:
+        function: resolver
+  jira:workflowValidator:
+    - key: loto-isolation-validator
+      name: Electrical LOTO Safety Gate
+      description: Allows the transition only when the work item's isolation is reserved, padlocked, verified at 0.0 V and signed off by a technician and a supervisor.
+      function: validate-isolation
+  rovo:agent:
+    - key: loto-assistant
+      name: Electrical Safety Copilot
+      description: Answers read-only questions about the sample facility's isolation reservations and checklist status. People make every decision.
+      prompt: |
+        You answer questions about the Electrical LOTO Control app's data.
+        You can look up the sample facility status, the assets affected by isolating an asset, and the checklist status of a Jira work item.
+        You only read data. You cannot reserve, release, sign off or record anything.
+        Point users to the Jira issue panel for any action. Qualified people make every decision.
+      conversationStarters:
+        - Which assets are affected if CH-01 is isolated?
+        - What checks are still missing for this work item?
+      actions:
+        - get-facility-status
+        - check-isolation-impact
+        - get-ticket-safety-status
+  rovo:mcp:
+    - key: loto-mcp
+      name: Electrical LOTO MCP
+      tools:
+        - get-facility-status
+        - check-isolation-impact
+        - get-ticket-safety-status
+  action:
+    - key: get-facility-status
+      name: Get facility status
+      function: facility-status-fn
+      actionVerb: GET
+      description: Returns every asset in the Apex Data Center sample topology with its current reservation status. Read-only.
+      inputs:
+        assetId:
+          title: Asset ID
+          type: string
+          required: false
+          description: Optional asset ID, for example CH-01. Omit for the whole facility.
+    - key: check-isolation-impact
+      name: Check isolation impact
+      function: isolation-impact-fn
+      actionVerb: GET
+      description: Returns the isolation points, downstream assets and current conflicts for isolating one asset. Read-only.
+      inputs:
+        assetId:
+          title: Asset ID
+          type: string
+          required: true
+          description: The asset to isolate, for example CH-01.
+    - key: get-ticket-safety-status
+      name: Get ticket safety status
+      function: ticket-safety-fn
+      actionVerb: GET
+      description: Returns the LOTO checklist status and any missing checks for a Jira work item. Read-only.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: The Jira work item key, for example OPS-12.
+  function:
+    - key: resolver
+      handler: index.resolverHandler
+    - key: validate-isolation
+      handler: index.validatorHandler
+    - key: facility-status-fn
+      handler: index.rovoFacilityStatus
+    - key: isolation-impact-fn
+      handler: index.rovoCheckImpact
+    - key: ticket-safety-fn
+      handler: index.rovoTicketStatus
+resources:
+  - key: dashboard
+    path: static/dashboard/dist
+  - key: issue-panel
+    path: static/issue-panel/dist
+permissions:
+  scopes:
+    - storage:app
+    - read:jira-work
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/a12ea40a-9d12-4df6-89b1-5d1cd5645722
+  rovo:
+    tag: eloto
+    description: Electrical isolation, SimOps conflict detection, and LOTO readiness
+    keywords:
+      - loto
+      - electrical
+      - simops
+      - isolation
+  storage:
+    entities:
+      # One row per topology asset, key "reservation:<ASSET_ID>".
+      - name: reservations
+        attributes:
+          assetId: { type: string }
+          status: { type: string }
+          activeTicketId: { type: string }
+          version: { type: integer }
+          switchgearState: { type: string }
+          updatedAt: { type: string }
+        indexes:
+          - name: by-status
+            range:
+              - status
+          - name: by-ticket
+            range:
+              - activeTicketId
+      # One row per Jira work item, key "ticket:<ISSUE_KEY>".
+      - name: ticket_safety
+        attributes:
+          issueKey: { type: string }
+          assetId: { type: string }
+          status: { type: string }
+          version: { type: integer }
+          isolationPoints: { type: any }
+          lockedAssets: { type: any }
+          padlocks: { type: any }
+          liveDeadLive: { type: any }
+          technicianSignoff: { type: any }
+          supervisorSignoff: { type: any }
+          updatedAt: { type: string }
+        indexes:
+          - name: by-status
+            range:
+              - status
+          - name: by-asset
+            range:
+              - assetId
+      # Append-only ledger, key "audit:<timestamp>:<uuid>". No update or delete code path.
+      - name: audit_events
+        attributes:
+          timestamp: { type: string }
+          ticketId: { type: string }
+          assetId: { type: string }
+          actorAccountId: { type: string }
+          eventType: { type: string }
+          previousState: { type: any }
+          newState: { type: any }
+          details: { type: any }
+        indexes:
+          - name: by-time
+            range:
+              - timestamp
+          - name: by-ticket
+            partition:
+              - ticketId
+            range:
+              - timestamp
+          - name: by-asset
+            partition:
+              - assetId
+            range:
+              - timestamp

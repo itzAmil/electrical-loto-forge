@@ -1,0 +1,25 @@
+{
+  "name": "electrical-loto-forge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Electrical LOTO Control: Forge app for electrical isolation coordination in Jira",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node --test",
+    "build:ui": "node scripts/build-ui.mjs",
+    "app:status": "node scripts/use-app-id.mjs status",
+    "app:primary": "node scripts/use-app-id.mjs primary",
+    "app:marketplace": "node scripts/use-app-id.mjs marketplace"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@forge/api": "^8.6.0",
+    "@forge/bridge": "^7.5.0",
+    "@forge/kvs": "^2.1.4",
+    "@forge/resolver": "^2.0.2"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
