@@ -78,3 +78,8 @@ If a change modifies scopes, Forge requires `--approve MAJOR_VERSION_RULE` and c
 - The app stores account IDs and does not run the Personal data reporting flow (kept this way on purpose to avoid egress and preserve append-only audit). Answer the privacy questions accurately; be ready to add reporting if review requires it.
 - The demo features (tamper simulator, same-person supervisor sign-off) ship in the listing; both are labeled in the UI.
 - The `rovo:agent` passed Atlassian's deploy-time screening on both apps; screening is at Atlassian's discretion and can change.
+
+## Marketplace Review Ticket
+- **Ticket ID:** ECOHELP-201613
+- **URL:** http://go.atlassian.com/marketplace-support/ECOHELP-201613
+- **Submitted:** 2026-12-22 (v2.0.0)

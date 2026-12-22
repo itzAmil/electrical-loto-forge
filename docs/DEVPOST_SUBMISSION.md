@@ -76,3 +76,8 @@ Forge, Jira Cloud, Rovo, Rovo MCP, JavaScript, `@forge/kvs` Custom Entity Store,
 - Not yet verified live at the time of writing: the tamper simulator page, and the exact answers of the three Rovo prompts.
 - The production build is deployed but not installed on a site.
 - A second App ID for the free Marketplace listing is registered and deployed to production (`d93fa47a-31e2-4c15-a578-38357ae28cea`). Marketplace review ticket: **TODO** (add after submitting).
+
+## Marketplace Review Ticket
+- **Ticket ID:** ECOHELP-201613
+- **URL:** http://go.atlassian.com/marketplace-support/ECOHELP-201613
+- **Submitted:** 2026-12-22 (v2.0.0)
